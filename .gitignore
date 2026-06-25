@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+installer/
+
+# Build artifacts (zip đóng gói)
+*.zip
+
+# Private key — không được commit!
+build/extension.pem

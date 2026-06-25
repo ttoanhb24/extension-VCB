@@ -1,0 +1,35 @@
+{
+  "name": "vcb-tiktok-clone-extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:popup": "vite build",
+    "build:bg": "vite build --config vite.background.config.ts",
+    "build:content": "vite build --config vite.content.config.ts",
+    "build:authsync": "vite build --config vite.authsync.config.ts",
+    "postbuild": "node scripts/postbuild.js",
+    "build": "npm run build:popup && npm run build:bg && npm run build:content && npm run build:authsync && npm run postbuild",
+    "pack": "node scripts/pack.js",
+    "pack-crx": "node scripts/pack-crx.js",
+    "make-installer": "node scripts/make-installer.js",
+    "deploy": "node scripts/deploy-extension.js",
+    "release": "npm run build && npm run pack-crx && npm run make-installer && npm run deploy",
+    "dev": "npm run build -- --watch"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.270",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}
